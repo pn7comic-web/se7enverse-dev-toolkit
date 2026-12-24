@@ -1,0 +1,1729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>Se7enverse Developer Toolkit</title>
+
+<style>
+:root {
+  --bg:#10111b;
+  --panel:#191c2b;
+  --panel2:#22263a;
+  --border:#353a52;
+  --gold:#d6b45b;
+  --text:#f4f4f8;
+  --muted:#a4a8ba;
+  --danger:#e47777;
+}
+*{box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,Helvetica,sans-serif;
+}
+header {
+  background:#171927;
+  border-bottom:1px solid var(--border);
+  padding:20px;
+}
+.header-inner {
+  max-width:1050px;
+  margin:auto;
+}
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:bold;
+  letter-spacing:2px;
+}
+header p {
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+}
+main {
+  max-width:1050px;
+  margin:auto;
+  padding:22px;
+}
+nav {
+  display:flex;
+  gap:8px;
+  overflow-x:auto;
+  padding-bottom:15px;
+}
+button {
+  background:var(--panel2);
+  color:var(--text);
+  border:1px solid var(--border);
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:600;
+}
+button:hover {border-color:var(--gold)}
+button.active,.primary {
+  background:var(--gold);
+  color:#17130a;
+  border-color:var(--gold);
+}
+section {margin-top:15px}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:20px;
+  margin-bottom:16px;
+}
+.hero {
+  padding:28px 22px;
+  background:linear-gradient(130deg,#28233b,#191c2b 65%,#302817);
+}
+.hero h1 {
+  font-size:30px;
+  margin:5px 0 12px;
+}
+.hero p,.muted {color:var(--muted);line-height:1.6}
+.stats {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:12px;
+}
+.stat {
+  background:var(--panel2);
+  padding:17px;
+  border-radius:10px;
+}
+.stat span {
+  color:var(--muted);
+  font-size:13px;
+}
+.stat strong {
+  display:block;
+  font-size:28px;
+  color:var(--gold);
+  margin-top:8px;
+}
+h2 {font-size:21px}
+h3 {font-size:17px}
+label {
+  display:block;
+  font-size:13px;
+  color:var(--muted);
+  margin:12px 0 6px;
+}
+input,textarea,select {
+  width:100%;
+  padding:13px;
+  background:#101321;
+  color:var(--text);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font:inherit;
+}
+textarea {min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus {
+  outline:1px solid var(--gold);
+}
+.form-actions {margin-top:14px}
+.item {
+  border-bottom:1px solid var(--border);
+  padding:15px 0;
+  overflow:hidden;
+}
+.item:last-child {border-bottom:0}
+.item strong {font-size:16px}
+.item p {color:var(--muted);line-height:1.5}
+.delete {
+  float:right;
+  color:var(--danger);
+  background:transparent;
+  border-color:transparent;
+  padding:5px;
+}
+.empty {
+  color:var(--muted);
+  padding:15px 0;
+  font-size:14px;
+}
+.tag {
+  display:inline-block;
+  background:#343047;
+  color:var(--gold);
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:11px;
+}
+.actions {
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+}
+footer {
+  border-top:1px solid var(--border);
+  text-align:center;
+  color:var(--muted);
+  padding:25px;
+  font-size:12px;
+}
+[hidden] {display:none!important}
+@media(max-width:600px) {
+  main {padding:13px}
+  .stats {grid-template-columns:1fr 1fr}
+  .hero h1 {font-size:24px}
+  nav button {white-space:nowrap}
+}
+
+.notice{padding:12px 14px;border-radius:8px;margin-bottom:12px;font-size:14px;border:1px solid var(--gold);background:#2a2412}
+.notice.err{border-color:var(--danger);background:#2b1719;color:#ffd0d0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.proj{border-bottom:1px solid var(--border);padding:14px 0}
+.proj:last-child{border-bottom:0}
+.proj h3{margin:0 0 6px}
+.proj .tag{margin:0 6px 6px 0}
+.proj small{display:block;color:var(--muted);margin:4px 0 10px}
+button.danger{color:var(--danger)}
+button.small{padding:7px 11px;font-size:13px}
+.choice{display:flex;gap:8px}.choice button{flex:1}
+.scene{display:inline-block;background:var(--panel2);border:1px solid var(--border);border-radius:6px;padding:6px 10px;margin:0 6px 6px 0;font-size:13px}
+@media(max-width:600px){.row{grid-template-columns:1fr}}
+.wsbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wsname{flex:1;min-width:140px}.wsname strong,.wsname small{display:block}
+.wsscenes{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.wsscenes select{flex:1;min-width:140px;margin:0}
+.ws{display:grid;grid-template-columns:230px minmax(0,1fr) 280px;grid-template-areas:"tb tb tb" "h v i";gap:10px;align-items:start}
+.wsv{grid-area:v;min-width:0}#hierPanel{grid-area:h}#inspPanel{grid-area:i}.ptabs{display:none}
+.side{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:12px;max-height:70vh;overflow:auto}.side h3{margin:0 0 8px;color:var(--gold)}
+.tools{display:flex;flex-wrap:wrap;gap:6px 14px;margin-bottom:8px}.tg{display:flex;flex-wrap:wrap;gap:6px}.tools button{min-height:40px;padding:6px 11px}
+.tools button.active,.ptabs button.active{background:var(--gold);border-color:var(--gold);color:#1a1405;font-weight:600}
+#vp{position:relative;height:62vh;min-height:300px;background:#0c0d14;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+#vp canvas{display:block;width:100%;height:100%;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;outline:none}#vp{overscroll-behavior:contain}button:disabled{opacity:.4}
+.vpmsg{padding:24px;text-align:center;color:var(--muted)}.vpmsg.err{color:#ffd0d0}
+.hname small{color:var(--muted);font-size:11px}input[type=range]{width:100%;padding:0;min-height:32px}
+.hroot{color:var(--muted);margin-bottom:6px;font-size:13px}.hrow{display:flex;gap:4px;margin-bottom:4px}.hrow.sel .hname{border-color:var(--gold);color:var(--gold)}
+.hname{flex:1;text-align:left;min-height:40px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hrow .small{min-width:40px}
+.v3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:6px}.v3 label{grid-column:1/-1;margin:6px 0 0}.v3 input{min-width:0}
+.chk{display:flex;gap:8px;align-items:center}.chk input{width:auto}input[type=color]{height:40px;padding:2px}
+@media(max-width:900px){.ws{grid-template-columns:minmax(0,1fr);grid-template-areas:"tb" "v" "t" "p"}#vp{height:46vh;min-height:260px}
+.ptabs{display:flex;gap:8px;margin:2px 0;grid-area:t}.ptabs button{flex:1;min-height:44px}#hierPanel,#inspPanel{grid-area:p;max-height:none}
+#wsGrid[data-tab=hier] #inspPanel,#wsGrid[data-tab=insp] #hierPanel{display:none}}
+#workspace .card{padding:8px 12px;margin-bottom:8px}
+#workspace .wsbar,#workspace .wsscenes{flex-wrap:nowrap}
+#workspace .wsname{min-width:0}#workspace .wsname strong,#workspace .wsname small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#workspace .wsname small{font-size:12px}
+#workspace .wsbar button,#workspace .wsscenes button{min-height:40px;padding:6px 10px;flex:none}
+#workspace .wsscenes select{min-width:80px}
+#toolbar select{width:auto;min-height:40px;margin:0;padding:4px 6px}.wsv{position:relative}.vpbadge{position:absolute;top:8px;right:8px;background:var(--gold);color:#1a1405;border-radius:6px;padding:3px 8px;font-size:12px;font-weight:700;pointer-events:none}.hrow.child{margin-left:18px}.hrow.prim .hname{text-decoration:underline}.hrow.sel .hname{border-color:var(--gold);color:var(--gold)}
+#workspace .tools button{min-height:40px;padding:6px 9px}#toolbar{grid-area:tb;min-width:0}
+#workspace .tg{flex-wrap:wrap}#workspace .tools{gap:4px 10px;margin-bottom:6px}
+#vp{height:calc(100vh - 300px)}
+@media(min-width:1000px){#workspace{position:relative;left:50%;transform:translateX(-50%);width:min(1600px,calc(100vw - 32px))}.ws{grid-template-columns:300px minmax(0,1fr) 300px}.hrow .small{min-width:34px;padding:6px}}
+@media(max-width:900px){#workspace .tools{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:4px}#workspace .tg{flex:none;flex-wrap:nowrap}#vp{height:46vh}}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="header-inner">
+  <div class="logo">✦ SE7ENVERSE</div>
+  <p>GAME DEVELOPMENT STUDIO · DEVELOPER TOOLKIT</p>
+ </div>
+</header>
+
+<main>
+
+<nav aria-label="Main navigation">
+ <button class="active" data-page="dashboard">Dashboard</button>
+ <button data-page="projects">Projects</button>
+ <button data-page="settings">Settings</button>
+ <button data-page="characters">Characters</button>
+ <button data-page="quests">Quests</button>
+ <button data-page="world">World Builder</button>
+ <button data-page="assets">Assets</button>
+</nav>
+<div id="notice" class="notice" role="status" hidden></div>
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+ <div class="card hero">
+  <span class="tag">DEVELOPER WORKSPACE V0.3</span>
+  <h1>Build worlds. Create legends.</h1>
+  <p>Welcome to Se7enverse. Your creative workspace for designing characters, missions, game worlds and assets.</p>
+  <button class="primary" onclick="navigate('characters')">Create your first character</button>
+ </div>
+
+ <div class="stats">
+  <div class="stat">
+   <span>Total characters</span>
+   <strong id="charCount">0</strong>
+  </div>
+  <div class="stat">
+   <span>Total quests</span>
+   <strong id="questCount">0</strong>
+  </div>
+  <div class="stat">
+   <span>World locations</span>
+   <strong id="worldCount">0</strong>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:16px">
+  <h2>Development overview</h2>
+  <p class="muted">Manage the creative elements of your games in one workspace.</p>
+  <div class="actions">
+   <button onclick="navigate('characters')">Characters</button>
+   <button onclick="navigate('quests')">Missions</button>
+   <button onclick="navigate('world')">Locations</button>
+   <button onclick="navigate('assets')">Assets</button>
+  </div>
+ </div>
+
+ <div class="card">
+  <h2>Data safety</h2>
+  <p class="muted" id="dashBackup"></p>
+  <button onclick="navigate('settings')">Open Data Management</button>
+ </div>
+
+ <div class="card">
+  <h2>Recent projects</h2>
+  <div id="recentProjects"></div>
+ </div>
+
+ <div class="card">
+  <h2>Recent activity</h2>
+  <div id="activityList" class="empty">Your development activity will appear here.</div>
+ </div>
+</section>
+
+<!-- WORKSPACE -->
+<section id="workspace" hidden>
+ <div class="card wsbar">
+  <button data-act="ws-back">← Projects</button>
+  <div class="wsname"><strong id="wsName"></strong><small id="wsInfo" class="muted"></small><small id="wsStatus" class="muted"></small></div>
+  <button class="primary" data-act="ws-save">Save</button>
+  <button data-act="ws-details">Details</button>
+ </div>
+ <div class="card wsscenes">
+  <select id="sceneSel" aria-label="Scene"></select>
+  <button class="small" data-act="scene-new">+ Scene</button>
+  <button class="small" data-act="scene-rename">Rename</button>
+  <button class="small danger" data-act="scene-del">Delete</button>
+ </div>
+ <div class="ws" id="wsGrid" data-tab="hier">
+<div id="toolbar" class="tools">
+   <div class="tg"><button data-add="cube">+ Cube</button><button data-add="sphere">+ Sphere</button><button data-add="cylinder">+ Cylinder</button><button data-add="plane">+ Plane</button><button data-add="cone">+ Cone</button><button data-add="torus">+ Torus</button><button data-add="pointlight">+ Light</button><button data-add="camera">+ Camera</button></div>
+   <div class="tg"><button id="btnDup" data-act="dup" disabled>Duplicate</button><button id="btnCopy" data-act="copy" disabled>Copy</button><button id="btnPaste" data-act="paste" disabled>Paste</button><button id="btnGroup" data-act="group" disabled>Group</button><button id="btnUngroup" data-act="ungroup" disabled>Ungroup</button></div>
+  <div class="tg"><button id="btnMulti" data-act="multi" title="Tap objects to add or remove them from the selection">Multi</button><button id="btnAll" data-act="selall">All</button></div>
+  <div class="tg"><button id="btnSnap" data-act="snap" title="Snap to grid">Snap</button><select id="snapPos" aria-label="Position snap step"></select><select id="snapRot" aria-label="Rotation snap step"></select><select id="snapScl" aria-label="Scale snap step"></select><button id="btnSpace" data-act="space" title="Move handles: world or local axes">World</button></div>
+  <div class="tg"><button id="btnUndo" data-act="undo" disabled>↶ Undo</button><button id="btnRedo" data-act="redo" disabled>↷ Redo</button></div>
+   <div class="tg"><button data-view="reset">Reset view</button><button data-view="focus">Focus</button></div>
+   <div class="tg"><button class="active" data-mode="move" title="Move (W)">Move</button><button data-mode="rotate" title="Rotate (E)">Rotate</button><button data-mode="scale" title="Scale (R)">Scale</button></div>
+   <div class="tg"><button class="active" data-axis="0">X</button><button data-axis="1">Y</button><button data-axis="2">Z</button><button data-nudge="-1" aria-label="Decrease">−</button><button data-nudge="1" aria-label="Increase">+</button></div>
+   <div class="tg"><button class="danger" data-act="obj-del">Delete</button></div>
+  </div>
+  <div class="wsv">
+   <div id="vp"></div><div id="vpBadge" class="vpbadge" hidden></div>
+  </div>
+  <div class="ptabs"><button class="active" data-ptab="hier">Objects</button><button data-ptab="insp">Inspector</button></div>
+  <div class="side" id="hierPanel"><h3>Hierarchy</h3><div id="hier"></div></div>
+  <div class="side" id="inspPanel"><h3>Inspector</h3><div id="insp"></div></div>
+ </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" hidden>
+ <div class="card">
+  <h2>Settings · Data Management</h2>
+  <p class="muted">Your data is stored only in this browser on this device. Clearing browser data, or switching browser or phone, removes it. Download a backup regularly.</p>
+  <div id="dataSummary" class="stats" style="grid-template-columns:repeat(auto-fit,minmax(110px,1fr))"></div>
+ </div>
+ <div class="card">
+  <h2>Backup</h2>
+  <p class="muted" id="lastBackup"></p>
+  <div class="actions"><button class="primary" data-act="backup">Download full backup</button><button data-act="copy-backup">Copy backup to clipboard</button></div>
+ </div>
+ <div class="card">
+  <h2>Restore backup</h2>
+  <p class="muted">Choose a backup file. It is checked before anything changes, and you confirm before your current data is replaced.</p>
+  <div class="actions"><button data-act="restore">Restore from file</button></div>
+  <label for="pasteBox">Or paste backup text</label>
+  <textarea id="pasteBox" placeholder="Paste backup JSON here"></textarea>
+  <div class="form-actions"><button data-act="restore-text">Restore from pasted text</button></div>
+ </div>
+ <div class="card">
+  <h2>Automatic local backups</h2>
+  <p class="muted">Saved in this browser before updates, restores, imports and project deletions. The latest 3 are kept.</p>
+  <div id="autoList"></div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" hidden>
+ <div class="card">
+  <h2>Project Manager</h2>
+  <p class="muted">Projects are stored in this browser only. Export a project or a full backup to keep a copy elsewhere.</p>
+  <form id="projectForm">
+   <label for="pName">Project name *</label>
+   <input id="pName" required maxlength="80" placeholder="e.g. Ayo and the Lost Kingdom">
+   <label for="pDesc">Description</label>
+   <textarea id="pDesc" maxlength="1000" placeholder="What is this game about?"></textarea>
+   <label>Development type</label>
+   <div class="choice"><button type="button" class="active" data-dim="2D">2D</button><button type="button" data-dim="3D">3D</button></div>
+   <div class="row">
+    <div><label for="pTemplate">Template</label><select id="pTemplate"></select></div>
+    <div><label for="pGenre">Genre</label><select id="pGenre"></select></div>
+   </div>
+   <div class="form-actions"><button class="primary" type="submit">Create project</button></div>
+  </form>
+ </div>
+ <div id="projectDetail"></div>
+ <div class="card">
+  <h2>Your projects</h2>
+  <div id="projectList"></div>
+  <div class="actions" style="margin-top:14px">
+   <button class="small" data-act="import-project">Import project JSON</button>
+   <button class="small" data-act="backup">Download full backup</button>
+   <button class="small" data-act="restore">Restore from backup</button>
+  </div>
+ </div>
+</section>
+
+<!-- CHARACTERS -->
+<section id="characters" hidden>
+ <div class="card">
+  <h2>Character Manager</h2>
+  <p class="muted">Create and organise your game's heroes, villains and supporting characters.</p>
+
+  <form id="characterForm">
+   <label for="charName">Character name *</label>
+   <input id="charName" required placeholder="e.g. Ayo">
+
+   <label for="charRole">Character role</label>
+   <select id="charRole">
+    <option>Hero</option>
+    <option>Villain</option>
+    <option>Supporting character</option>
+    <option>NPC</option>
+    <option>Boss</option>
+   </select>
+
+   <label for="charPower">Abilities and powers</label>
+   <textarea id="charPower" placeholder="Describe the character's abilities..."></textarea>
+
+   <label for="charBio">Character biography</label>
+   <textarea id="charBio" placeholder="Character background and personality..."></textarea>
+
+   <div class="form-actions">
+    <button class="primary" type="submit">Save character</button>
+   </div>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>Your characters</h2>
+  <div id="characterList"></div>
+ </div>
+</section>
+
+<!-- QUESTS -->
+<section id="quests" hidden>
+ <div class="card">
+  <h2>Quest Manager</h2>
+  <p class="muted">Design missions, objectives and challenges.</p>
+
+  <form id="questForm">
+   <label for="questName">Mission title *</label>
+   <input id="questName" required placeholder="Enter mission name">
+
+   <label for="questDesc">Mission description</label>
+   <textarea id="questDesc" placeholder="Explain the mission..."></textarea>
+
+   <label for="questDifficulty">Difficulty</label>
+   <select id="questDifficulty">
+    <option>Easy</option>
+    <option>Medium</option>
+    <option>Hard</option>
+    <option>Legendary</option>
+   </select>
+
+   <label for="questObjective">Main objective</label>
+   <input id="questObjective" placeholder="What must the player accomplish?">
+
+   <div class="form-actions">
+    <button class="primary" type="submit">Create quest</button>
+   </div>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>Your missions</h2>
+  <div id="questList"></div>
+ </div>
+</section>
+
+<!-- WORLD BUILDER -->
+<section id="world" hidden>
+ <div class="card">
+  <h2>World Builder</h2>
+  <p class="muted">Organise the locations and environments in your game.</p>
+
+  <form id="worldForm">
+   <label for="worldName">Location name *</label>
+   <input id="worldName" required placeholder="e.g. The Lost Kingdom">
+
+   <label for="worldType">Environment type</label>
+   <select id="worldType">
+    <option>City</option>
+    <option>Village</option>
+    <option>Forest</option>
+    <option>Dungeon</option>
+    <option>Desert</option>
+    <option>Mountain</option>
+    <option>Other</option>
+   </select>
+
+   <label for="worldDesc">Environment description</label>
+   <textarea id="worldDesc" placeholder="Describe the location, atmosphere and important features..."></textarea>
+
+   <button class="primary" type="submit">Save location</button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>Your locations</h2>
+  <div id="worldList"></div>
+ </div>
+</section>
+
+<!-- ASSET MANAGER -->
+<section id="assets" hidden>
+ <div class="card">
+  <h2>Asset Manager</h2>
+  <p class="muted">Keep a record of your game-development assets and their locations.</p>
+
+  <form id="assetForm">
+   <label for="assetName">Asset name *</label>
+   <input id="assetName" required placeholder="e.g. Main character model">
+
+   <label for="assetType">Asset category</label>
+   <select id="assetType">
+    <option>3D Model</option>
+    <option>2D Artwork</option>
+    <option>Animation</option>
+    <option>Audio</option>
+    <option>Texture</option>
+    <option>Other</option>
+   </select>
+
+   <label for="assetLocation">Asset file or URL</label>
+   <input id="assetLocation" placeholder="File path or web address">
+
+   <label for="assetNotes">Notes</label>
+   <textarea id="assetNotes" placeholder="Describe this asset..."></textarea>
+
+   <button class="primary" type="submit">Save asset</button>
+  </form>
+ </div>
+
+ <div class="card">
+  <h2>Your assets</h2>
+  <div id="assetList"></div>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ SE7ENVERSE STUDIO<br>
+ Original game development toolkit · Open source
+</footer>
+
+<input type="file" id="fileIn" accept=".json,application/json,text/plain" hidden>
+<script>
+const categories = ['characters','quests','world','assets'];
+
+const storageKey = 'se7enverse_toolkit_v01';
+
+let data = {
+ characters:[],
+ quests:[],
+ world:[],
+ assets:[],
+ activity:[]
+};
+
+function loadData() {
+ try {
+  const saved = localStorage.getItem(storageKey);
+  if(saved) {
+   const parsed = JSON.parse(saved);
+   categories.forEach(type => {
+    data[type] = Array.isArray(parsed[type]) ? parsed[type] : [];
+   });
+   data.activity = Array.isArray(parsed.activity) ? parsed.activity : [];
+  }
+ } catch(error) {
+  console.error('Unable to load saved project data:',error);
+ }
+}
+
+function saveData() {
+ try {
+  localStorage.setItem(storageKey,JSON.stringify(data));
+  render();
+ } catch(error) {
+  alert('Unable to save data. Your browser storage may be full.');
+ }
+}
+
+function escapeHTML(value) {
+ return String(value ?? '').replace(/[&<>"']/g,char => ({
+  '&':'&amp;',
+  '<':'&lt;',
+  '>':'&gt;',
+  '"':'&quot;',
+  "'":'&#39;'
+ })[char]);
+}
+
+function navigate(page) {
+ document.querySelectorAll('main section').forEach(section => {
+  section.hidden = section.id !== page;
+ });
+
+ document.querySelectorAll('nav button').forEach(button => {
+  button.classList.toggle('active',button.dataset.page === page);
+ });
+
+ render();
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+document.querySelectorAll('nav button').forEach(button => {
+ button.addEventListener('click',() => navigate(button.dataset.page));
+});
+
+function addItem(type,item) {
+ item.id = Date.now() + Math.random();
+ item.created = new Date().toLocaleString();
+
+ data[type].push(item);
+
+ data.activity.unshift({
+  text:'Created '+type.slice(0,-1)+': '+item.name,
+  time:item.created
+ });
+
+ data.activity = data.activity.slice(0,10);
+
+ saveData();
+}
+
+document.getElementById('characterForm').addEventListener('submit',event => {
+ event.preventDefault();
+
+ addItem('characters',{
+  name:document.getElementById('charName').value.trim(),
+  role:document.getElementById('charRole').value,
+  power:document.getElementById('charPower').value.trim(),
+  bio:document.getElementById('charBio').value.trim()
+ });
+
+ event.target.reset();
+});
+
+document.getElementById('questForm').addEventListener('submit',event => {
+ event.preventDefault();
+
+ addItem('quests',{
+  name:document.getElementById('questName').value.trim(),
+  description:document.getElementById('questDesc').value.trim(),
+  difficulty:document.getElementById('questDifficulty').value,
+  objective:document.getElementById('questObjective').value.trim()
+ });
+
+ event.target.reset();
+});
+
+document.getElementById('worldForm').addEventListener('submit',event => {
+ event.preventDefault();
+
+ addItem('world',{
+  name:document.getElementById('worldName').value.trim(),
+  type:document.getElementById('worldType').value,
+  description:document.getElementById('worldDesc').value.trim()
+ });
+
+ event.target.reset();
+});
+
+document.getElementById('assetForm').addEventListener('submit',event => {
+ event.preventDefault();
+
+ addItem('assets',{
+  name:document.getElementById('assetName').value.trim(),
+  type:document.getElementById('assetType').value,
+  location:document.getElementById('assetLocation').value.trim(),
+  notes:document.getElementById('assetNotes').value.trim()
+ });
+
+ event.target.reset();
+});
+
+function removeItem(type,id) {
+ if(!confirm('Are you sure you want to delete this item?')) return;
+
+ data[type] = data[type].filter(item => item.id !== id);
+
+ data.activity.unshift({
+  text:'Deleted an item from '+type,
+  time:new Date().toLocaleString()
+ });
+
+ saveData();
+}
+
+function renderList(type,containerId,details) {
+ const container = document.getElementById(containerId);
+
+ if(data[type].length === 0) {
+  container.innerHTML = '<p class="empty">No entries yet. Create your first one above.</p>';
+  return;
+ }
+
+ container.innerHTML = data[type].map(item => `
+  <div class="item">
+   <button class="delete" onclick="removeItem('${type}',${item.id})">Delete</button>
+   <strong>${escapeHTML(item.name)}</strong>
+   <p>${details(item)}</p>
+   <span class="muted">${escapeHTML(item.created || '')}</span>
+  </div>
+ `).join('');
+}
+
+function render() {
+ if(window.renderProjects) renderProjects();
+ if(window.renderSettings) renderSettings();
+ document.getElementById('charCount').textContent = data.characters.length;
+ document.getElementById('questCount').textContent = data.quests.length;
+ document.getElementById('worldCount').textContent = data.world.length;
+
+ renderList('characters','characterList',item => `
+  <span class="tag">${escapeHTML(item.role)}</span>
+  <p>${escapeHTML(item.power)}</p>
+  <p>${escapeHTML(item.bio)}</p>
+ `);
+
+ renderList('quests','questList',item => `
+  <span class="tag">${escapeHTML(item.difficulty)}</span>
+  <p>${escapeHTML(item.description)}</p>
+  <p><b>Objective:</b> ${escapeHTML(item.objective)}</p>
+ `);
+
+ renderList('world','worldList',item => `
+  <span class="tag">${escapeHTML(item.type)}</span>
+  <p>${escapeHTML(item.description)}</p>
+ `);
+
+ renderList('assets','assetList',item => `
+  <span class="tag">${escapeHTML(item.type)}</span>
+  <p>${escapeHTML(item.location)}</p>
+  <p>${escapeHTML(item.notes)}</p>
+ `);
+
+ const activity = document.getElementById('activityList');
+
+ activity.innerHTML = data.activity.length
+  ? data.activity.map(item => `
+    <div class="item">
+     <strong>${escapeHTML(item.text)}</strong>
+     <p>${escapeHTML(item.time)}</p>
+    </div>
+   `).join('')
+  : '<p class="empty">Your development activity will appear here.</p>';
+}
+
+loadData();
+/* ===== Se7enverse Platform v0.2 : backup, migration, projects ===== */
+const PKEY='se7enverse_projects_v02', BKEY='se7enverse_v01_backup', PRE_RESTORE_KEY='se7enverse_pre_restore';
+const GENRES=['Adventure','Platformer','RPG','Action RPG','Open World','Racing','Puzzle','Other'];
+const TEMPLATES=[
+ {id:'2d-adventure',name:'2D Adventure',dim:'2D',genre:'Adventure',scenes:['Village','Forest Path']},
+ {id:'2d-platformer',name:'2D Platformer',dim:'2D',genre:'Platformer',scenes:['Level 1','Level 2']},
+ {id:'2d-rpg',name:'2D RPG',dim:'2D',genre:'RPG',scenes:['Hometown','Overworld','Dungeon']},
+ {id:'3d-adventure',name:'3D Adventure',dim:'3D',genre:'Adventure',scenes:['Starting Area','Ruins']},
+ {id:'3d-open-world',name:'3D Open World',dim:'3D',genre:'Open World',scenes:['World Map','Main Town']},
+ {id:'3d-racing',name:'3D Racing',dim:'3D',genre:'Racing',scenes:['Track 1','Garage']},
+ {id:'3d-action-rpg',name:'3D Action RPG',dim:'3D',genre:'Action RPG',scenes:['Hub','Arena','Dungeon']},
+ {id:'empty',name:'Empty Project',dim:'any',genre:'Other',scenes:['Main Scene']}
+];
+let projects=[], currentId=null, formDim='2D';
+const $=id=>document.getElementById(id);
+const uid=()=>'p_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const fmt=iso=>iso?new Date(iso).toLocaleString():'never';
+const validDate=d=>d&&!isNaN(Date.parse(d))?new Date(d).toISOString():null;
+
+function notice(msg,type){
+ const n=$('notice');n.textContent=msg;n.className='notice '+(type||'');n.hidden=false;
+ clearTimeout(notice.t);notice.t=setTimeout(()=>{n.hidden=true},type==='err'?9000:4000);
+}
+function safeSet(key,val){
+ try{localStorage.setItem(key,val);return true}
+ catch(e){console.error(e);notice('Could not save: browser storage is full or blocked. Download a backup now.','err');return false}
+}
+function saveProjects(){return safeSet(PKEY,JSON.stringify(projects))}
+function logActivity(text){
+ data.activity.unshift({text,time:new Date().toLocaleString()});
+ data.activity=data.activity.slice(0,10);
+ saveData();
+}
+
+function cleanProject(p){
+ if(!p||typeof p!=='object')return null;
+ const now=new Date().toISOString();
+ const t=TEMPLATES.find(t=>t.id===p.template)||TEMPLATES[7];
+ return{
+  id:String(p.id||uid()),
+  name:String(p.name||'Untitled project').trim().slice(0,80)||'Untitled project',
+  description:String(p.description||'').slice(0,1000),
+  dimension:p.dimension==='3D'?'3D':'2D',
+  genre:GENRES.includes(p.genre)?p.genre:'Other',
+  template:t.id,
+  scenes:(Array.isArray(p.scenes)?p.scenes:[]).filter(s=>s&&typeof s==='object').map(s=>({id:String(s.id||uid()),name:String(s.name||'Scene').slice(0,60),objects:fixParents((Array.isArray(s.objects)?s.objects:[]).map(cleanObj).filter(Boolean))})),
+  created:validDate(p.created)||now,
+  modified:validDate(p.modified)||now,
+  opened:validDate(p.opened),
+  lastScene:p.lastScene?String(p.lastScene):null
+ };
+}
+
+/* One-time safety copy of v0.1 data, then load projects. The v0.1 key is never rewritten or removed by migration. */
+function migrate(){
+ try{
+  const raw=localStorage.getItem(storageKey);
+  if(raw&&!localStorage.getItem(BKEY)){
+   safeSet(BKEY,JSON.stringify({savedAt:new Date().toISOString(),note:'Automatic copy of v0.1 data made before v0.2 upgrade',raw}));
+  }
+  const p=localStorage.getItem(PKEY);
+  if(p){
+   try{
+    const a=JSON.parse(p);
+    if(!Array.isArray(a))throw new Error('not a list');
+    projects=a.map(cleanProject).filter(Boolean);
+   }catch(e){
+    safeSet(PKEY+'_corrupt_'+Date.now(),p);
+    projects=[];
+    notice('Saved project data could not be read. A copy was kept in browser storage and the list was reset.','err');
+   }
+  }
+ }catch(e){console.error(e);notice('Browser storage is unavailable. Changes will not be saved.','err')}
+}
+
+/* ---- Create form ---- */
+function fillForm(){
+ $('pGenre').innerHTML=GENRES.map(g=>`<option>${g}</option>`).join('');
+ const list=TEMPLATES.filter(t=>t.dim===formDim||t.dim==='any');
+ $('pTemplate').innerHTML=list.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+ syncGenre();
+}
+function syncGenre(){const t=TEMPLATES.find(t=>t.id===$('pTemplate').value);if(t)$('pGenre').value=t.genre}
+document.querySelectorAll('#projectForm [data-dim]').forEach(b=>b.addEventListener('click',()=>{
+ formDim=b.dataset.dim;
+ document.querySelectorAll('#projectForm [data-dim]').forEach(x=>x.classList.toggle('active',x===b));
+ fillForm();
+}));
+$('pTemplate').addEventListener('change',syncGenre);
+
+$('projectForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const name=$('pName').value.trim();
+ if(!name){notice('Enter a project name.','err');return}
+ const t=TEMPLATES.find(t=>t.id===$('pTemplate').value)||TEMPLATES[7];
+ const now=new Date().toISOString();
+ const p=cleanProject({id:uid(),name,description:$('pDesc').value.trim(),dimension:formDim,genre:$('pGenre').value,template:t.id,
+  scenes:t.scenes.map(n=>({id:uid(),name:n})),created:now,modified:now,opened:now});
+ projects.push(p);
+ if(!saveProjects()){projects.pop();return}
+ currentId=p.id;
+ e.target.reset();fillForm();
+ logActivity('Created project: '+p.name);
+ notice('Project created.');
+});
+
+/* ---- Actions ---- */
+const byId=id=>projects.find(p=>p.id===id);
+function download(name,obj){
+ const url=URL.createObjectURL(new Blob([JSON.stringify(obj,null,2)],{type:'application/json'}));
+ const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'project';
+let importMode='project';
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const act=el.dataset.act,p=byId(el.dataset.id);
+ if(act==='open'&&p){p.opened=new Date().toISOString();saveProjects();openWorkspace(p.id)}
+ else if(act==='details'&&p){currentId=p.id;navigate('projects')}
+ else if(act==='close'){currentId=null;render()}
+ else if(act==='delete'&&p){
+  if(!confirm('Delete "'+p.name+'"? This cannot be undone. Export it first if you may need it.'))return;
+  if(!ensureBackup('Before deleting project: '+p.name))return;
+  projects=projects.filter(x=>x.id!==p.id);saveProjects();
+  if(currentId===p.id)currentId=null;
+  logActivity('Deleted project: '+p.name);notice('Project deleted.');
+ }
+ else if(act==='export'&&p){download('se7enverse-'+slug(p.name)+'.json',{format:'se7enverse-project',version:2,exported:new Date().toISOString(),project:p});notice('Project exported.')}
+ else if(act==='backup')downloadBackup();
+ else if(act==='import-project'||act==='restore'){importMode=act==='restore'?'backup':'project';$('fileIn').value='';$('fileIn').click()}
+});
+
+$('fileIn').addEventListener('change',e=>{
+ const f=e.target.files[0];if(!f)return;
+ const r=new FileReader();
+ r.onerror=()=>notice('Could not read that file.','err');
+ r.onload=()=>{try{importData(JSON.parse(r.result))}catch(err){console.error(err);notice('Import failed: this is not a valid Se7enverse JSON file.','err')}};
+ r.readAsText(f);
+});
+
+function importData(j){
+ if(importMode==='project'){
+  if(!j||j.format!=='se7enverse-project'||!j.project)throw new Error('wrong format');
+  const p=cleanProject(j.project);
+  if(!p)throw new Error('bad project');
+  if(byId(p.id))p.id=uid();
+  p.modified=new Date().toISOString();
+  if(!ensureBackup('Before importing project: '+p.name))return;
+  projects.push(p);
+  if(!saveProjects()){projects.pop();return}
+  currentId=p.id;logActivity('Imported project: '+p.name);notice('Project imported.');
+ }else{
+  restoreFromObject(j,'file');
+ }
+}
+
+/* ---- Rendering ---- */
+const tags=p=>`<span class="tag">${p.dimension}</span><span class="tag">${escapeHTML(p.genre)}</span><span class="tag">${escapeHTML((TEMPLATES.find(t=>t.id===p.template)||{}).name||'')}</span>`;
+function renderProjects(){
+ const sorted=[...projects].sort((a,b)=>b.modified.localeCompare(a.modified));
+ $('recentProjects').innerHTML=sorted.length?sorted.slice(0,3).map(p=>`<div class="proj"><h3>${escapeHTML(p.name)}</h3>${tags(p)}<small>Modified ${fmt(p.modified)}</small><button class="small" data-act="open" data-id="${p.id}">Open</button></div>`).join(''):'<p class="empty">No projects yet. Create one in the Projects tab.</p>';
+ $('projectList').innerHTML=sorted.length?sorted.map(p=>`<div class="proj"><h3>${escapeHTML(p.name)}</h3>${tags(p)}<p class="muted" style="margin:4px 0">${escapeHTML(p.description)}</p><small>Created ${fmt(p.created)} · Modified ${fmt(p.modified)}</small><div class="actions"><button class="small primary" data-act="open" data-id="${p.id}">Open</button><button class="small" data-act="details" data-id="${p.id}">Details</button><button class="small" data-act="export" data-id="${p.id}">Export JSON</button><button class="small danger" data-act="delete" data-id="${p.id}">Delete</button></div></div>`).join(''):'<p class="empty">No projects yet. Create your first one above.</p>';
+ const p=byId(currentId),d=$('projectDetail');
+ if(!p){d.innerHTML='';return}
+ d.innerHTML=`<div class="card"><h2>Editing: ${escapeHTML(p.name)}</h2>${tags(p)}
+  <small class="muted" style="display:block;margin-top:8px">Created ${fmt(p.created)} · Modified ${fmt(p.modified)} · Last opened ${fmt(p.opened)}</small>
+  <form id="editForm"><label for="eName">Project name *</label><input id="eName" required maxlength="80" value="${escapeHTML(p.name)}">
+  <label for="eDesc">Description</label><textarea id="eDesc" maxlength="1000">${escapeHTML(p.description)}</textarea>
+  <label for="eGenre">Genre</label><select id="eGenre">${GENRES.map(g=>`<option${g===p.genre?' selected':''}>${g}</option>`).join('')}</select>
+  <div class="form-actions actions"><button class="primary" type="submit">Save changes</button><button type="button" data-act="close">Close</button></div></form>
+  <h3>Starter scenes</h3><div>${p.scenes.map(s=>`<span class="scene">${escapeHTML(s.name)}</span>`).join('')||'<p class="empty">No scenes.</p>'}</div>
+  <p class="muted">Scene editing arrives in the next stage. Characters, quests, locations and assets are still shared by all projects until then.</p></div>`;
+ $('editForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  const n=$('eName').value.trim();if(!n){notice('Enter a project name.','err');return}
+  const old=p.name;p.name=n;p.description=$('eDesc').value.trim();p.genre=$('eGenre').value;p.modified=new Date().toISOString();
+  if(saveProjects()){logActivity(old!==n?'Renamed project: '+old+' to '+n:'Updated project: '+n);notice('Changes saved.')}
+ });
+}
+fillForm();
+
+/* ===== Data Management (v0.2.1): validation, automatic backups, restore ===== */
+const AKEY='se7enverse_autobackups_v02', VKEY='se7enverse_app_version', MKEY='se7enverse_meta_v02', APP_VERSION='0.3.0';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const hasData=()=>categories.some(c=>data[c].length)||projects.length>0;
+function readJSON(key,fb){try{const v=JSON.parse(localStorage.getItem(key));return v==null?fb:v}catch(e){return fb}}
+const readAuto=()=>{const a=readJSON(AKEY,[]);return Array.isArray(a)?a:[]};
+function autoBackup(reason){
+ if(!hasData())return true;
+ const list=[{id:uid(),savedAt:new Date().toISOString(),reason,toolkit:clone(data),projects:clone(projects)},...readAuto()].slice(0,3);
+ while(list.length){
+  try{localStorage.setItem(AKEY,JSON.stringify(list));return true}
+  catch(e){list.pop()}
+ }
+ return false;
+}
+function ensureBackup(reason){
+ return autoBackup(reason)||confirm('An automatic safety backup could not be saved (browser storage is full). Download a full backup first if you can.\n\nContinue anyway?');
+}
+function versionCheck(){
+ try{
+  const v=localStorage.getItem(VKEY);
+  if(v!==APP_VERSION){
+   autoBackup(v?'Before update from v'+v+' to v'+APP_VERSION:'Before upgrade to v'+APP_VERSION);
+   safeSet(VKEY,APP_VERSION);
+  }
+ }catch(e){console.error(e)}
+}
+const setMeta=(k,v)=>safeSet(MKEY,JSON.stringify({...readJSON(MKEY,{}),[k]:v}));
+
+function buildBackup(){
+ return{format:'se7enverse-backup',version:2,app:'Se7enverse Developer Toolkit',appVersion:APP_VERSION,exported:new Date().toISOString(),
+  toolkit:{characters:data.characters,quests:data.quests,world:data.world,assets:data.assets,activity:data.activity},projects};
+}
+function downloadBackup(){
+ const iso=new Date().toISOString();
+ try{download('se7enverse-backup-'+iso.slice(0,16).replace(/[:T]/g,'-')+'.json',buildBackup())}
+ catch(e){console.error(e);notice('Download failed. Use "Copy backup to clipboard" instead.','err');return}
+ setMeta('lastDownload',iso);
+ notice('Backup downloaded. Look in your Downloads folder.');render();
+}
+async function copyBackup(){
+ const text=JSON.stringify(buildBackup(),null,2);
+ try{await navigator.clipboard.writeText(text);setMeta('lastDownload',new Date().toISOString());notice('Backup copied. Paste it into a note or file and keep it safe.');render()}
+ catch(e){$('pasteBox').value=text;$('pasteBox').select();notice('Copy was blocked. The backup text is in the box below: select all and copy it manually.','err')}
+}
+
+function validateBackup(j){
+ if(!j||typeof j!=='object'||Array.isArray(j))return['This is not a Se7enverse backup.'];
+ const e=[];
+ if(j.format!=='se7enverse-backup')e.push('The Se7enverse backup marker is missing.');
+ if(typeof j.version!=='number'||j.version<1||j.version>2)e.push('This backup version is not supported.');
+ if(!j.toolkit||typeof j.toolkit!=='object')e.push('The toolkit data section is missing.');
+ else{
+  categories.forEach(c=>{
+   const a=j.toolkit[c];
+   if(!Array.isArray(a))e.push('"'+c+'" must be a list.');
+   else if(a.some(x=>!x||typeof x!=='object'||typeof x.name!=='string'))e.push('"'+c+'" contains an invalid entry.');
+  });
+  if(j.toolkit.activity!==undefined&&!Array.isArray(j.toolkit.activity))e.push('"activity" must be a list.');
+ }
+ if(!Array.isArray(j.projects))e.push('The projects list is missing.');
+ else if(j.projects.some(x=>!x||typeof x!=='object'||typeof x.name!=='string'))e.push('Projects contain an invalid entry.');
+ return e;
+}
+function restoreFromObject(j,label){
+ const err=validateBackup(j);
+ if(err.length){notice('Restore cancelled. Nothing was changed. '+err.slice(0,3).join(' '),'err');return false}
+ const counts=categories.map(k=>j.toolkit[k].length+' '+k).join(', ')+', '+j.projects.length+' projects';
+ if(!confirm('Restore this backup?\n\nIt contains: '+counts+(j.exported?'\nCreated: '+fmt(j.exported):'')+'\n\nYour current data will be replaced. A safety copy of it is saved first.'))return false;
+ if(!ensureBackup('Before restoring '+label))return false;
+ const nd={};categories.forEach(k=>{nd[k]=j.toolkit[k]});
+ nd.activity=Array.isArray(j.toolkit.activity)?j.toolkit.activity:[];
+ const np=j.projects.map(cleanProject).filter(Boolean);
+ const oldL=localStorage.getItem(storageKey),oldP=localStorage.getItem(PKEY);
+ try{localStorage.setItem(storageKey,JSON.stringify(nd));localStorage.setItem(PKEY,JSON.stringify(np))}
+ catch(e){
+  try{
+   oldL===null?localStorage.removeItem(storageKey):localStorage.setItem(storageKey,oldL);
+   oldP===null?localStorage.removeItem(PKEY):localStorage.setItem(PKEY,oldP);
+  }catch(_){}
+  notice('Restore failed because browser storage is full. Your existing data was kept.','err');return false;
+ }
+ Object.assign(data,nd);projects=np;currentId=null;
+ logActivity('Restored backup from '+label);
+ notice('Backup restored: '+counts+'.');return true;
+}
+
+document.addEventListener('click',e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;
+ const a=el.dataset.act;
+ if(a==='copy-backup')copyBackup();
+ else if(a==='restore-text'){
+  const t=$('pasteBox').value.trim();
+  if(!t){notice('Paste your backup text first.','err');return}
+  let j;try{j=JSON.parse(t)}catch(err){notice('Restore cancelled. The pasted text is not valid JSON. Nothing was changed.','err');return}
+  if(restoreFromObject(j,'pasted text'))$('pasteBox').value='';
+ }
+ else if(a==='restore-auto'||a==='download-auto'){
+  const s=readAuto().find(x=>x.id===el.dataset.id);
+  if(!s){notice('That automatic backup no longer exists.','err');return}
+  const obj={format:'se7enverse-backup',version:2,exported:s.savedAt,toolkit:s.toolkit,projects:s.projects};
+  if(a==='download-auto')download('se7enverse-auto-backup-'+s.savedAt.slice(0,16).replace(/[:T]/g,'-')+'.json',obj);
+  else restoreFromObject(obj,'automatic backup');
+ }
+});
+
+function renderSettings(){
+ const n=[['Characters',data.characters.length],['Quests',data.quests.length],['Locations',data.world.length],['Assets',data.assets.length],['Projects',projects.length]];
+ $('dataSummary').innerHTML=n.map(x=>`<div class="stat"><span>${x[0]}</span><strong>${x[1]}</strong></div>`).join('');
+ const last=readJSON(MKEY,{}).lastDownload;
+ const msg=last?'Last backup downloaded: '+fmt(last):'You have not downloaded a backup yet. Download one now to protect your work.';
+ $('lastBackup').textContent=msg;$('dashBackup').textContent=msg;
+ const list=readAuto();
+ $('autoList').innerHTML=list.length?list.map(s=>`<div class="proj"><h3>${escapeHTML(s.reason)}</h3><small>${fmt(s.savedAt)} · ${categories.reduce((t,c)=>t+((s.toolkit&&s.toolkit[c])||[]).length,0)} tool entries · ${(s.projects||[]).length} projects</small><div class="actions"><button class="small" data-act="restore-auto" data-id="${escapeHTML(s.id)}">Restore</button><button class="small" data-act="download-auto" data-id="${escapeHTML(s.id)}">Download</button></div></div>`).join(''):'<p class="empty">No automatic backups yet. They are created before updates, restores, imports and project deletions.</p>';
+}
+
+/* ===== Scene Editor (v0.2.2) ===== */
+const MESH_TYPES=['cube','sphere','cylinder','plane','cone','torus'];
+const OBJ_TYPES=[...MESH_TYPES,'pointlight','camera','group'];
+const LABEL={cube:'Cube',sphere:'Sphere',cylinder:'Cylinder',plane:'Plane',cone:'Cone',torus:'Torus',pointlight:'Point Light',camera:'Camera',group:'Group'};
+const PALETTE=['#d6b45b','#5b8fd6','#d65b6e','#5bd68f','#a35bd6','#d6895b'];
+const W={pid:null,sid:null,sel:null,sels:[],multiOn:false,space:'world',dirty:false,timer:0,mode:'move',axis:0};
+const Ed={ok:false,meshes:new Map(),raf:0};
+const wp=()=>byId(W.pid);
+const wsc=()=>{const p=wp();return p&&p.scenes.find(s=>s.id===W.sid)};
+const wob=()=>{const s=wsc();return s&&s.objects.find(o=>o.id===W.sel)};
+const rnd=n=>Math.round(n*1000)/1000;
+const isMobile=()=>matchMedia('(max-width:900px)').matches;
+
+function cleanObj(o){
+ if(!o||typeof o!=='object')return null;
+ const v3=(a,d)=>Array.isArray(a)&&a.length===3&&a.every(Number.isFinite)?a.map(Number):d.slice();
+ const num=(v,d,lo,hi)=>Number.isFinite(v)?Math.min(hi,Math.max(lo,v)):d;
+ const sc=v3(o.scale,[1,1,1]).map(n=>n>0?n:0.01);
+ return{id:String(o.id||uid()),name:String(o.name||'Object').slice(0,60)||'Object',
+  type:OBJ_TYPES.includes(o.type)?o.type:'cube',position:v3(o.position,[0,0,0]),rotation:v3(o.rotation,[0,0,0]),scale:sc,
+  visible:o.visible!==false,color:/^#[0-9a-f]{6}$/i.test(o.color)?o.color:'#d6b45b',
+  roughness:num(o.roughness,0.6,0,1),metalness:num(o.metalness,0.1,0,1),opacity:num(o.opacity,1,0.05,1),wireframe:o.wireframe===true,
+  intensity:num(o.intensity,1,0,10),fov:num(o.fov,60,20,120),parent:o.parent?String(o.parent):null};
+}
+
+/* ---- persistence ---- */
+function touch(modified=true){
+ const p=wp();if(!p)return;
+ if(modified)p.modified=new Date().toISOString();
+ W.dirty=true;$('wsStatus').textContent='Unsaved changes…';
+ clearTimeout(W.timer);W.timer=setTimeout(flush,600);
+}
+function flush(){
+ clearTimeout(W.timer);
+ if(!W.dirty)return true;
+ if(!wp()){W.dirty=false;return true}
+ const ok=saveProjects();
+ if(ok){W.dirty=false;$('wsStatus').textContent='Saved '+new Date().toLocaleTimeString();wsInfo()}
+ else $('wsStatus').textContent='Save failed';
+ return ok;
+}
+document.querySelectorAll('nav button').forEach(b=>b.addEventListener('click',()=>flush()));
+addEventListener('pagehide',flush);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+/* ---- 3D engine loading ---- */
+const loadScript=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=res;s.onerror=()=>rej(new Error(src));document.head.appendChild(s)});
+async function ensureThree(){
+ if(window.THREE&&THREE.OrbitControls)return true;
+ const sets=[['vendor/three.min.js','vendor/OrbitControls.js'],
+  ['https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js','https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js']];
+ for(const set of sets){
+  try{for(const u of set)await loadScript(u);if(window.THREE&&THREE.OrbitControls)return true}catch(e){console.warn('3D load failed',e.message)}
+ }
+ return false;
+}
+function buildViewport(){
+ const T=THREE;
+ const LOW=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||matchMedia('(pointer:coarse)').matches;
+ Ed.r=new T.WebGLRenderer({antialias:!LOW,powerPreference:LOW?'low-power':'default'});Ed.r.setPixelRatio(Math.min(devicePixelRatio||1,LOW?1.5:2));
+ Ed.scene=new T.Scene();Ed.scene.background=new T.Color(0x0c0d14);
+ Ed.cam=new T.PerspectiveCamera(55,1,0.1,200);Ed.cam.position.set(6,5,8);
+ Ed.scene.add(new T.AmbientLight(0xffffff,0.55));
+ const dl=new T.DirectionalLight(0xffffff,0.9);dl.position.set(5,10,7);Ed.scene.add(dl);
+ const g=new T.Mesh(new T.PlaneGeometry(20,20),new T.MeshStandardMaterial({color:0x1d2030}));
+ g.rotation.x=-Math.PI/2;g.position.y=-0.01;Ed.scene.add(g);
+ Ed.scene.add(new T.GridHelper(20,20,0xd6b45b,0x3a3f5a));
+ Ed.group=new T.Group();Ed.scene.add(Ed.group);
+ Ed.ctl=new T.OrbitControls(Ed.cam,Ed.r.domElement);Ed.ctl.maxPolarAngle=Math.PI*0.495;Ed.ctl.minPolarAngle=0.05;Ed.ctl.minDistance=1.5;Ed.ctl.maxDistance=60;Ed.ctl.rotateSpeed=0.8;Ed.ctl.zoomSpeed=0.9;Ed.ctl.panSpeed=0.9;
+ Ed.ctl.enableZoom=true;Ed.ctl.enablePan=true;Ed.ctl.screenSpacePanning=true;
+ if(T.TOUCH)Ed.ctl.touches={ONE:T.TOUCH.ROTATE,TWO:T.TOUCH.DOLLY_PAN};
+ if(T.MOUSE)Ed.ctl.mouseButtons={LEFT:T.MOUSE.ROTATE,MIDDLE:T.MOUSE.DOLLY,RIGHT:T.MOUSE.PAN};
+ Ed.ctl.addEventListener('change',()=>{const t=Ed.ctl.target;t.x=Math.max(-50,Math.min(50,t.x));t.y=Math.max(-5,Math.min(30,t.y));t.z=Math.max(-50,Math.min(50,t.z));updateGizmo();draw()});
+ Ed.ray=new T.Raycaster();
+ let down=null;const el=Ed.r.domElement;Ed.ptrs=new Set();
+ const safe=fn=>e=>{try{fn(e)}catch(err){console.error(err);try{endDrag()}catch(_){}notice('Viewport interaction failed. Try again.','err')}};
+ el.addEventListener('contextmenu',e=>e.preventDefault());
+ el.addEventListener('pointerdown',safe(e=>{
+  if(e.pointerType==='mouse')Ed.ptrs.clear();
+  Ed.ptrs.add(e.pointerId);
+  if(Ed.drag){endDrag();down=null;return}
+  if(Ed.ptrs.size===1){const ax=gizmoHit(e);if(ax!==null){down=null;startDrag(e,ax);return}}
+  down={x:e.clientX,y:e.clientY,t:Date.now(),multi:Ed.ptrs.size>1};
+ }));
+ el.addEventListener('pointermove',safe(e=>{if(Ed.drag&&e.pointerId===Ed.drag.id){e.preventDefault();doDrag(e)}}));
+ const up=safe(e=>{
+  Ed.ptrs.delete(e.pointerId);
+  if(Ed.drag){if(e.pointerId===Ed.drag.id){endDrag();down=null}return}
+  if(!down){return}
+  const moved=Math.hypot(e.clientX-down.x,e.clientY-down.y),dt=Date.now()-down.t,multi=down.multi||Ed.ptrs.size>0;down=null;
+  if(e.type!=='pointercancel'&&!multi&&moved<6&&dt<600)pick(e.clientX,e.clientY,e.ctrlKey||e.shiftKey||e.metaKey);
+ });
+ el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ 
+new ResizeObserver(resize).observe($('vp'));
+ Ed.ok=true;
+}
+function draw(){
+ if(Ed.raf||!Ed.ok)return;
+ Ed.raf=requestAnimationFrame(()=>{Ed.raf=0;if(!$('workspace').hidden)Ed.r.render(Ed.scene,Ed.cam)});
+}
+function resize(){
+ if(!Ed.ok)return;
+ const v=$('vp'),w=v.clientWidth,h=v.clientHeight;if(!w||!h)return;
+ Ed.r.setSize(w,h,false);Ed.cam.aspect=w/h;Ed.cam.updateProjectionMatrix();draw();
+}
+let CLIP=[],CLIP_N=0;
+const SNAP={on:false,pos:0.5,rot:15,scl:0.1},SNAP_OPTS={pos:[0.1,0.25,0.5,1,2],rot:[5,15,22.5,45,90],scl:[0.05,0.1,0.25,0.5]};
+const snapV=(v,st)=>rnd(Math.round(v/st)*st);
+const SCALABLE=o=>MESH_TYPES.includes(o.type)||o.type==='group';
+const objById=id=>{const s=wsc();return s&&s.objects.find(o=>o.id===id)};
+const frameOf=o=>{const g=o.parent&&objById(o.parent);return g?{R:axesOf(g),S:g.scale,P:g.position}:{R:UNIT,S:[1,1,1],P:[0,0,0]}};
+function worldPos(o){
+ if(!o.parent)return o.position.slice();
+ const f=frameOf(o),s=o.position.map((v,i)=>v*f.S[i]);
+ return[0,1,2].map(k=>f.P[k]+f.R[0][k]*s[0]+f.R[1][k]*s[1]+f.R[2][k]*s[2]);
+}
+function worldRot(o){const f=frameOf(o);return axesOf(o).map(c=>[0,1,2].map(k=>f.R[0][k]*c[0]+f.R[1][k]*c[1]+f.R[2][k]*c[2]))}
+function eulerOf(c){
+ const m13=c[2][0],y=Math.asin(Math.max(-1,Math.min(1,m13)));let x,z;
+ if(Math.abs(m13)<0.9999999){x=Math.atan2(-c[2][1],c[2][2]);z=Math.atan2(-c[1][0],c[0][0])}else{x=Math.atan2(c[1][2],c[1][1]);z=0}
+ return[x,y,z].map(v=>rnd(v*180/Math.PI));
+}
+function bakeWorld(o){const f=frameOf(o);return{p:worldPos(o).map(rnd),r:eulerOf(worldRot(o)),s:o.scale.map((v,i)=>rnd(v*f.S[i]))}}
+function fixParents(list){
+ const g=new Map(list.filter(o=>o.type==='group').map(o=>[o.id,o]));
+ list.forEach(o=>{if(o.parent&&(o.type==='group'||!g.has(o.parent)||g.get(o.parent).parent))o.parent=null});
+ return list;
+}
+const visibleChain=o=>o.visible&&(!o.parent||(objById(o.parent)||{visible:true}).visible);
+function selList(){
+ const s=wsc();if(!s)return[];
+ const ids=new Set(s.objects.map(o=>o.id));
+ const a=(W.sels||[]).filter(id=>ids.has(id));
+ if(W.sel&&ids.has(W.sel)&&!a.includes(W.sel))a.push(W.sel);
+ W.sels=a;W.sel=a.includes(W.sel)?W.sel:(a[a.length-1]||null);
+ return a;
+}
+function pick(cx,cy,add){
+ const r=Ed.r.domElement.getBoundingClientRect();
+ Ed.ray.setFromCamera(new THREE.Vector2((cx-r.left)/r.width*2-1,-((cy-r.top)/r.height)*2+1),Ed.cam);
+ const list=[...Ed.meshes.values()].filter(m=>m.geometry);
+ const hit=Ed.ray.intersectObjects(list,false).find(h=>{const o=objById(h.object.userData.id);return o&&visibleChain(o)});
+ let id=hit?hit.object.userData.id:null;
+ add=add||W.multiOn;
+ if(!id&&add)return;
+ if(id){
+  const o=objById(id),sl=selList();
+  if(o.parent&&!sl.includes(o.parent)&&!sl.some(x=>{const q=objById(x);return q&&q.parent===o.parent}))id=o.parent;
+ }
+ select(id,true,add&&!!id);
+}
+function makeGeom(t){
+ const T=THREE;
+ return t==='sphere'?new T.SphereGeometry(0.5,24,16):t==='cylinder'?new T.CylinderGeometry(0.5,0.5,1,24):t==='plane'?new T.PlaneGeometry(1,1).rotateX(-Math.PI/2)
+  :t==='cone'?new T.ConeGeometry(0.5,1,24):t==='torus'?new T.TorusGeometry(0.4,0.15,12,24):t==='pointlight'?new T.SphereGeometry(0.18,12,8)
+  :t==='camera'?new T.ConeGeometry(0.3,0.7,4).rotateX(-Math.PI/2):new T.BoxGeometry(1,1,1);
+}
+function addMesh(o){
+ if(!Ed.ok)return;
+ let m;
+ if(o.type==='group')m=new THREE.Group();
+ else{
+  const proxy=!MESH_TYPES.includes(o.type);
+  const mat=proxy?new THREE.MeshBasicMaterial({color:o.color,wireframe:o.type==='camera'}):new THREE.MeshStandardMaterial({color:o.color,side:o.type==='plane'?THREE.DoubleSide:THREE.FrontSide});
+  m=new THREE.Mesh(makeGeom(o.type),mat);
+  if(o.type==='pointlight'){m.userData.light=new THREE.PointLight(o.color,o.intensity,30,2);m.add(m.userData.light)}
+ }
+ m.userData.id=o.id;Ed.meshes.set(o.id,m);
+ const holder=(o.parent&&Ed.meshes.get(o.parent))||Ed.group;m.userData.holder=holder;holder.add(m);
+ applyObj(o,true);
+}
+function reparentMesh(o){
+ const m=Ed.meshes.get(o.id);if(!m)return;
+ (m.userData.holder||Ed.group).remove(m);
+ const h=(o.parent&&Ed.meshes.get(o.parent))||Ed.group;m.userData.holder=h;h.add(m);
+ applyObj(o,true);
+}
+function applyObj(o,quiet){
+ const m=Ed.meshes.get(o.id);if(!m)return;
+ const d=Math.PI/180,mt=m.material;
+ m.position.set(...o.position);m.rotation.set(o.rotation[0]*d,o.rotation[1]*d,o.rotation[2]*d);m.scale.set(...o.scale);
+ m.visible=o.visible;
+ if(mt){
+  mt.color.set(o.color);
+  if(mt.roughness!==undefined){
+   mt.roughness=o.roughness;mt.metalness=o.metalness;mt.opacity=o.opacity;mt.wireframe=o.wireframe;
+   const tr=o.opacity<1;if(mt.transparent!==tr){mt.transparent=tr;mt.needsUpdate=true}
+  }
+ }
+ const L=m.userData.light;if(L){L.color.set(o.color);L.intensity=o.intensity}
+ if(!quiet)refreshBoxes();
+}
+function removeMesh(id){
+ const m=Ed.meshes.get(id);if(!m)return;
+ (m.userData.holder||Ed.group).remove(m);
+ if(m.geometry)m.geometry.dispose();
+ if(m.material)m.material.dispose();
+ Ed.meshes.delete(id);
+}
+function refreshBoxes(){(Ed.boxes||[]).forEach(b=>{if(b.update)b.update()});updateGizmo();draw()}
+function hilite(){
+ if(!Ed.ok)return;
+ const sl=new Set(selList());
+ Ed.meshes.forEach((m,id)=>{
+  const o=objById(id);
+  if(m.material&&m.material.emissive)m.material.emissive.setHex(sl.has(id)||(o&&o.parent&&sl.has(o.parent))?0x5a4a14:0x000000);
+ });
+ (Ed.boxes||[]).forEach(b=>{Ed.scene.remove(b);if(b.geometry&&b.geometry.dispose)b.geometry.dispose();if(b.material&&b.material.dispose)b.material.dispose()});
+ Ed.boxes=[];
+ [...sl].slice(-20).forEach(id=>{
+  const m=Ed.meshes.get(id);
+  if(m){const b=new THREE.BoxHelper(m,id===W.sel?0xffd866:0x9a8a4a);Ed.scene.add(b);Ed.boxes.push(b)}
+ });
+ updateGizmo();draw();
+}
+function viewAction(a){
+ if(!Ed.ok){notice('The 3D engine is not loaded.','err');return}
+ const T=Ed.ctl.target;
+ if(a==='reset'){T.set(0,0,0);Ed.cam.position.set(6,5,8)}
+ else{
+  const l=selList().map(objById).filter(Boolean);if(!l.length){notice('Select an object first.','err');return}
+  const ps=l.map(worldPos),c=[0,1,2].map(k=>ps.reduce((s,p)=>s+p[k],0)/ps.length);
+  T.set(c[0],c[1],c[2]);Ed.cam.position.set(c[0]+4,c[1]+3.5,c[2]+5);
+ }
+ Ed.ctl.update();draw();
+}
+/* ---- transform gizmos (screen-space drag maths), undo/redo ---- */
+const UNIT=[[1,0,0],[0,1,0],[0,0,1]],GCOL=[0xe0454c,0x4cc766,0x4c8ae0];
+function axesOf(o){
+ const [x,y,z]=o.rotation.map(v=>v*Math.PI/180),a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y),e=Math.cos(z),f=Math.sin(z);
+ const ae=a*e,af=a*f,be=b*e,bf=b*f;
+ return[[c*e,af+be*d,bf-ae*d],[-c*f,ae-bf*d,be+af*d],[d,-b*c,a*c]];
+}
+function toScreen(p,r){
+ const v=Ed.cam.matrixWorldInverse.elements,P=Ed.cam.projectionMatrix.elements;
+ const X=v[0]*p[0]+v[4]*p[1]+v[8]*p[2]+v[12],Y=v[1]*p[0]+v[5]*p[1]+v[9]*p[2]+v[13],Z=v[2]*p[0]+v[6]*p[1]+v[10]*p[2]+v[14];
+ const cx=P[0]*X+P[4]*Y+P[8]*Z+P[12],cy=P[1]*X+P[5]*Y+P[9]*Z+P[13],cw=P[3]*X+P[7]*Y+P[11]*Z+P[15];
+ return[(cx/cw*0.5+0.5)*r.width,(1-(cy/cw*0.5+0.5))*r.height];
+}
+const gizmoFits=o=>W.mode==='move'||(W.mode==='rotate'&&o.type!=='pointlight')||(W.mode==='scale'&&(MESH_TYPES.includes(o.type)||o.type==='group'));
+function clearGizmo(){
+ if(!Ed.giz)return;
+ Ed.scene.remove(Ed.giz);
+ Ed.giz.children.forEach(m=>{m.geometry.dispose();m.material.dispose()});
+ Ed.giz=null;
+}
+function gizmoPart(g,geo,color,axis,hit,pos,rot){
+ const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color,depthTest:false,depthWrite:false,transparent:true,opacity:hit?0:1}));
+ m.renderOrder=999;m.userData.axis=axis;if(pos)m.position.set(...pos);if(rot)m.rotation.set(...rot);g.add(m);
+}
+function buildGizmo(){
+ const T=THREE,g=new T.Group(),H=Math.PI/2,mode=W.mode;
+ for(let i=0;i<3;i++){
+  const pos=d=>{const a=[0,0,0];a[i]=d;return a},rot=[[0,0,-H],[0,0,0],[H,0,0]][i],c=GCOL[i];
+  if(mode==='rotate'){
+   const r=[[0,H,0],[H,0,0],[0,0,0]][i];
+   gizmoPart(g,new T.TorusGeometry(1,0.025,6,48),c,i,false,null,r);
+   gizmoPart(g,new T.TorusGeometry(1,0.14,6,24),c,i,true,null,r);
+  }else{
+   gizmoPart(g,new T.CylinderGeometry(0.03,0.03,1.2,8),c,i,false,pos(0.6),rot);
+   gizmoPart(g,mode==='move'?new T.ConeGeometry(0.1,0.3,12):new T.BoxGeometry(0.16,0.16,0.16),c,i,false,pos(1.25),rot);
+   gizmoPart(g,new T.CylinderGeometry(0.18,0.18,1.5,6),c,i,true,pos(0.75),rot);
+  }
+ }
+ if(mode==='scale'){gizmoPart(g,new T.BoxGeometry(0.24,0.24,0.24),0xd6b45b,3,false);gizmoPart(g,new T.BoxGeometry(0.5,0.5,0.5),0xd6b45b,3,true)}
+ Ed.giz=g;Ed.scene.add(g);
+}
+function updateGizmo(){
+ if(!Ed.ok)return;
+ const o=wob(),ok=!!(o&&Ed.meshes.has(o.id)&&gizmoFits(o)),key=ok?W.mode+'|'+o.id:'';
+ if(Ed.gizKey!==key){clearGizmo();Ed.gizKey=key;if(ok)buildGizmo()}
+ if(!Ed.giz)return;
+ const p=worldPos(o),c=Ed.cam.position,s=Math.max(0.25,Math.hypot(c.x-p[0],c.y-p[1],c.z-p[2])*0.16),d=Math.PI/180;
+ let rot=[0,0,0];
+ if(W.mode==='scale'||(W.mode==='move'&&W.space==='local'))rot=eulerOf(worldRot(o));
+ else if(o.parent)rot=objById(o.parent).rotation;
+ Ed.giz.position.set(...p);Ed.giz.scale.set(s,s,s);Ed.giz.rotation.set(rot[0]*d,rot[1]*d,rot[2]*d);
+ if(Ed.giz.updateMatrixWorld)Ed.giz.updateMatrixWorld(true);
+}
+function gizmoHit(e){
+ if(!Ed.giz)return null;
+ const r=Ed.r.domElement.getBoundingClientRect();
+ Ed.ray.setFromCamera(new THREE.Vector2((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1),Ed.cam);
+ const h=Ed.ray.intersectObjects(Ed.giz.children,false)[0];
+ return h?h.object.userData.axis:null;
+}
+function syncInsp(o){document.querySelectorAll('#insp [data-prop]').forEach(f=>{f.value=rnd(o[f.dataset.prop][+f.dataset.i])})}
+function startDrag(e,axis){
+ const o=wob(),el=Ed.r.domElement,r=el.getBoundingClientRect();Ed.cam.updateMatrixWorld();
+ const x=e.clientX-r.left,y=e.clientY-r.top,w0=worldPos(o),c=toScreen(w0,r);
+ const sl=new Set(selList());
+ const items=[...sl].map(objById).filter(q=>q&&!(q.parent&&sl.has(q.parent))).map(q=>({o:q,p0:q.position.slice(),r0:q.rotation.slice(),s0:q.scale.slice()}));
+ const d={id:e.pointerId,mode:W.mode,axis,x0:x,y0:y,c,rect:r,acc:0,last:Math.atan2(y-c[1],x-c[0]),L:(Ed.giz?Ed.giz.scale.x:1)*1.25,items,single:items.length<=1};
+ if(axis<3){
+  const dir=(W.mode==='scale'||(W.mode==='move'&&W.space==='local'))?worldRot(o)[axis]:frameOf(o).R[axis],v=Ed.cam.matrixWorldInverse.elements;
+  const e1=toScreen([w0[0]+dir[0],w0[1]+dir[1],w0[2]+dir[2]],r);
+  d.dir=dir;d.sv=[e1[0]-c[0],e1[1]-c[1]];d.l2=d.sv[0]*d.sv[0]+d.sv[1]*d.sv[1];
+  d.vz=v[2]*dir[0]+v[6]*dir[1]+v[10]*dir[2];
+ }
+ Ed.drag=d;Ed.ctl.enabled=false;
+ try{el.setPointerCapture(e.pointerId)}catch(_){}
+ e.preventDefault();
+}
+function doDrag(e){
+ const d=Ed.drag,o=wob();if(!d||!o)return;
+ const x=e.clientX-d.rect.left,y=e.clientY-d.rect.top,dx=x-d.x0,dy=y-d.y0,sn=SNAP.on;
+ if(d.mode==='move'){
+  if(d.l2<=1e-6)return;
+  let t=(dx*d.sv[0]+dy*d.sv[1])/d.l2;if(sn&&!d.single)t=snapV(t,SNAP.pos);
+  const v=d.dir.map(k=>k*t);
+  d.items.forEach(it=>{
+   const f=frameOf(it.o);
+   for(let j=0;j<3;j++){
+    const dl=(v[0]*f.R[j][0]+v[1]*f.R[j][1]+v[2]*f.R[j][2])/f.S[j];
+    if(Math.abs(dl)<1e-9){it.o.position[j]=it.p0[j];continue}
+    let val=it.p0[j]+dl;if(sn&&d.single)val=snapV(val,SNAP.pos);
+    it.o.position[j]=rnd(val);
+   }
+  });
+ }else if(d.mode==='rotate'){
+  const cur=Math.atan2(y-d.c[1],x-d.c[0]);let dl=cur-d.last;
+  while(dl>Math.PI)dl-=2*Math.PI;while(dl<-Math.PI)dl+=2*Math.PI;
+  d.acc+=dl;d.last=cur;
+  let deg=-d.acc*180/Math.PI*(d.vz>=0?1:-1);if(sn&&!d.single)deg=snapV(deg,SNAP.rot);
+  d.items.forEach(it=>{if(it.o.type==='pointlight')return;let val=it.r0[d.axis]+deg;if(sn&&d.single)val=snapV(val,SNAP.rot);it.o.rotation[d.axis]=rnd(val)});
+ }else{
+  let f;
+  if(d.axis===3)f=Math.max(0.01,1+(dx-dy)/200);
+  else if(d.l2>1e-6)f=Math.max(0.01,1+((dx*d.sv[0]+dy*d.sv[1])/d.l2)/d.L);
+  else return;
+  d.items.forEach(it=>{
+   if(!SCALABLE(it.o))return;
+   const set=j=>{let v=it.s0[j]*f;if(sn)v=snapV(v,SNAP.scl);it.o.scale[j]=Math.min(1000,Math.max(0.01,rnd(v)))};
+   if(d.axis===3)[0,1,2].forEach(set);else set(d.axis);
+  });
+ }
+ d.items.forEach(it=>applyObj(it.o,true));refreshBoxes();syncInsp(o);touch();
+}
+function endDrag(){
+ if(!Ed.drag)return;
+ try{Ed.r.domElement.releasePointerCapture(Ed.drag.id)}catch(_){}
+ Ed.drag=null;if(Ed.ctl)Ed.ctl.enabled=true;commit();
+}
+
+/* history: one linear stack per project (covers all of its scenes), capped at 50 steps / ~3 MB */
+const HIST={};
+const hist=()=>HIST[W.pid]||(HIST[W.pid]={undo:[],redo:[],cur:null});
+const snap=()=>JSON.stringify(wp().scenes);
+function updateUndoUI(){const h=hist();$('btnUndo').disabled=!h.undo.length;$('btnRedo').disabled=!h.redo.length}
+function histInit(){const h=hist(),s=snap();if(h.cur!==s){h.undo=[];h.redo=[];h.cur=s}updateUndoUI()}
+function commit(){
+ if(!wp())return;
+ const h=hist(),s=snap();if(h.cur===s)return;
+ if(h.cur!==null)h.undo.push(h.cur);
+ h.redo=[];h.cur=s;
+ let tot=h.undo.reduce((a,x)=>a+x.length,0);
+ while(h.undo.length>50||(tot>3e6&&h.undo.length>1))tot-=h.undo.shift().length;
+ updateUndoUI();
+}
+function restoreSnap(s){
+ const p=wp();p.scenes=JSON.parse(s);
+ if(!p.scenes.some(x=>x.id===W.sid))W.sid=p.scenes[0].id;
+ p.lastScene=W.sid;
+ selList();
+ renderScenes();renderHier();renderInsp();rebuildMeshes();touch();updateUndoUI();
+}
+function undo(){const h=hist();if(!wp()||!h.undo.length)return;h.redo.push(h.cur);h.cur=h.undo.pop();restoreSnap(h.cur)}
+function redo(){const h=hist();if(!wp()||!h.redo.length)return;h.undo.push(h.cur);h.cur=h.redo.pop();restoreSnap(h.cur)}
+function rebuildMeshes(){
+ if(!Ed.ok)return;
+ [...Ed.meshes.keys()].forEach(removeMesh);
+ const s=wsc();
+ if(s){s.objects.filter(o=>o.type==='group').forEach(addMesh);s.objects.filter(o=>o.type!=='group').forEach(addMesh)}
+ hilite();
+}
+async function startViewport(){
+ const vp=$('vp');
+ if(!Ed.ok){
+  vp.innerHTML='<div class="vpmsg">Loading 3D engine…</div>';
+  if(!(await ensureThree())){vp.innerHTML='<div class="vpmsg err">The 3D engine could not be loaded. It needs an internet connection the first time (or a copy in the vendor/ folder). You can still edit scene data in the hierarchy and inspector.</div>';return}
+  try{buildViewport()}catch(e){console.error(e);vp.innerHTML='<div class="vpmsg err">3D graphics (WebGL) are not available in this browser.</div>';return}
+ }
+ if($('workspace').hidden||wp()==null||wp().dimension!=='3D')return;
+ vp.innerHTML='';vp.appendChild(Ed.r.domElement);resize();rebuildMeshes();
+}
+
+/* ---- workspace ---- */
+async function openWorkspace(id){
+ const p=byId(id);if(!p)return;
+ flush();
+ W.pid=id;W.sel=null;W.sels=[];W.multiOn=false;
+ if(!p.scenes.length)p.scenes.push({id:uid(),name:'Main Scene',objects:[]});
+ W.sid=(p.scenes.find(s=>s.id===p.lastScene)||p.scenes[0]).id;
+ histInit();navigate('workspace');
+ requestAnimationFrame(()=>$('workspace').scrollIntoView());
+ $('wsName').textContent=p.name;$('toolbar').hidden=p.dimension!=='3D';
+ $('wsStatus').textContent='';wsInfo();renderScenes();renderHier();renderInsp();updateEditUI();setTab('hier');
+ if(p.dimension==='3D')await startViewport();
+ else $('vp').innerHTML='<div class="vpmsg">The 2D canvas editor is planned for a later stage. Scenes and project data are managed here.</div>';
+}
+function wsInfo(){
+ const p=wp();if(!p)return;
+ $('wsInfo').textContent=p.dimension+' · '+p.genre+' · '+((TEMPLATES.find(t=>t.id===p.template)||{}).name||'')+' · Modified '+fmt(p.modified);
+}
+function setTab(t){$('wsGrid').dataset.tab=t;document.querySelectorAll('[data-ptab]').forEach(b=>b.classList.toggle('active',b.dataset.ptab===t))}
+function renderScenes(){
+ const p=wp();if(!p)return;
+ $('sceneSel').innerHTML=p.scenes.map(s=>`<option value="${escapeHTML(s.id)}"${s.id===W.sid?' selected':''}>${escapeHTML(s.name)} (${s.objects.length})</option>`).join('');
+}
+function switchScene(id){
+ const p=wp();if(!p||!p.scenes.some(s=>s.id===id))return;
+ flush();W.sid=id;W.sel=null;W.sels=[];p.lastScene=id;touch(false);
+ renderScenes();renderHier();renderInsp();rebuildMeshes();
+}
+const ICON={cube:'▣',sphere:'●',cylinder:'▮',plane:'▭',cone:'▲',torus:'◎',pointlight:'✦',camera:'▶',group:'▤'};
+function renderHier(){
+ const s=wsc();if(!s)return;
+ const sl=selList(),sset=new Set(sl),rows=[];
+ s.objects.filter(o=>!o.parent).forEach(o=>{rows.push([o,0]);if(o.type==='group')s.objects.filter(c=>c.parent===o.id).forEach(c=>rows.push([c,1]))});
+ $('hier').innerHTML=`<div class="hroot">▾ ${escapeHTML(s.name)} <span class="muted">· ${s.objects.length} object${s.objects.length===1?'':'s'}${sl.length>1?' · '+sl.length+' selected':''}</span></div>`+
+ (rows.length?rows.map(([o,d])=>{const n=escapeHTML(o.name),id=escapeHTML(o.id);return `<div class="hrow${sset.has(o.id)?' sel':''}${o.id===W.sel&&sl.length>1?' prim':''}${d?' child':''}"><button class="hname" data-hsel="${id}">${ICON[o.type]} ${n} <small>${LABEL[o.type]}</small></button><button class="small" data-hvis="${id}" aria-label="${o.visible?'Hide':'Show'} ${n}" title="${o.visible?'Visible: tap to hide':'Hidden: tap to show'}">${o.visible?'◉':'○'}</button><button class="small" data-hren="${id}" aria-label="Rename ${n}">✎</button><button class="small danger" data-hdel="${id}" aria-label="Delete ${n}">✕</button></div>`}).join(''):'<p class="empty">This scene is empty. Add a primitive, light or camera.</p>');
+ renderScenes();
+}
+function renderInsp(){
+ const box=$('insp'),sl=selList();
+ if(sl.length>1){
+  const l=sl.map(objById).filter(Boolean);
+  box.innerHTML=`<p><strong>${l.length} objects selected</strong></p><p class="muted">${l.map(o=>escapeHTML(o.name)).join(', ')}</p><label class="chk"><input type="checkbox" id="mVis"${l.every(o=>o.visible)?' checked':''}> All visible</label><label for="mCol">Colour (all)</label><input type="color" id="mCol" value="${l[l.length-1].color}"><p class="muted">Move, Rotate and Scale handles act on every selected object. Select one object in the hierarchy to edit its values.</p><div class="actions"><button class="small" data-act="dup">Duplicate</button><button class="small" data-act="group">Group</button><button class="small danger" data-act="obj-del">Delete all</button></div>`;
+  return;
+ }
+ const o=wob();
+ if(!o){box.innerHTML='<p class="empty">Select an object in the viewport or the hierarchy. Shift/Ctrl-click or the Multi button selects several.</p>';return}
+ const isMesh=MESH_TYPES.includes(o.type),isGroup=o.type==='group';
+ const row=(lab,key,step)=>`<div class="v3"><label>${lab}</label>${[0,1,2].map(i=>`<input type="number" inputmode="decimal" step="${step}" data-prop="${key}" data-i="${i}" value="${rnd(o[key][i])}" aria-label="${lab} ${'XYZ'[i]}">`).join('')}</div>`;
+ const sl2=(lab,f,min,max,step)=>`<label for="f_${f}">${lab}: <span id="v_${f}">${rnd(o[f])}</span></label><input type="range" id="f_${f}" data-field="${f}" min="${min}" max="${max}" step="${step}" value="${o[f]}">`;
+ const par=o.parent&&objById(o.parent),kids=isGroup?wsc().objects.filter(c=>c.parent===o.id).length:0;
+ box.innerHTML=`<label for="oName">Name</label><input id="oName" maxlength="60" value="${escapeHTML(o.name)}"><p class="muted">Type: ${LABEL[o.type]}${par?' · in group '+escapeHTML(par.name)+' (values are relative to the group)':''}${isGroup?' · '+kids+' object'+(kids===1?'':'s'):''}</p>`+
+  row('Position','position',0.1)+(o.type!=='pointlight'?row('Rotation (°)','rotation',5):'')+(isMesh||isGroup?row('Scale','scale',0.1):'')+
+  `<label class="chk"><input type="checkbox" id="oVis"${o.visible?' checked':''}> Visible</label>`+(isGroup?'':`<label for="oCol">Color</label><input type="color" id="oCol" value="${o.color}">`)+
+  (isMesh?sl2('Roughness','roughness',0,1,0.05)+sl2('Metalness','metalness',0,1,0.05)+sl2('Opacity','opacity',0.05,1,0.05)+`<label class="chk"><input type="checkbox" id="oWire"${o.wireframe?' checked':''}> Wireframe</label>`:'')+
+  (o.type==='pointlight'?sl2('Intensity','intensity',0,10,0.1):'')+
+  (o.type==='camera'?sl2('Field of view (°)','fov',20,120,1)+'<p class="muted">Saved with the scene for game use. The editor view uses its own camera.</p>':'');
+}
+function afterSel(jump){hilite();renderHier();renderInsp();updateEditUI();if(jump&&isMobile())setTab('insp')}
+function select(id,fromPick,additive){
+ if(!id){W.sel=null;W.sels=[]}
+ else if(additive){
+  const cur=selList();
+  if(cur.includes(id)){W.sels=cur.filter(x=>x!==id);W.sel=W.sels[W.sels.length-1]||null}
+  else{W.sels=[...cur,id];W.sel=id}
+ }else{W.sel=id;W.sels=[id]}
+ afterSel(fromPick&&!!id&&!additive);
+}
+const allIds=()=>{const a=new Set();wp().scenes.forEach(sc=>sc.objects.forEach(o=>a.add(o.id)));return a};
+function freshId(used){let id;do{id='o_'+Date.now().toString(36)+Math.random().toString(36).slice(2,8)}while(used.has(id));used.add(id);return id}
+function addObject(type){
+ const s=wsc();if(!s||!OBJ_TYPES.includes(type)||type==='group')return;
+ if(type==='pointlight'&&s.objects.filter(o=>o.type===type).length>=4){notice('Limit of 4 lights per scene to keep the viewport fast.','err');return}
+ const n=s.objects.filter(o=>o.type===type).length+1,k=s.objects.length;
+ const y=type==='plane'?0.01:type==='pointlight'?3:type==='camera'?2:0.5;
+ const o=cleanObj({id:freshId(allIds()),name:LABEL[type]+' '+n,type,position:[(k%5)*1.5-3,y,Math.floor(k/5)*1.5],color:type==='pointlight'?'#fff4cc':PALETTE[k%PALETTE.length]});
+ s.objects.push(o);addMesh(o);touch();commit();select(o.id);
+}
+function deleteIds(ids){
+ const s=wsc();if(!s)return;
+ const del=new Set(ids.filter(id=>s.objects.some(o=>o.id===id)));
+ s.objects.forEach(o=>{if(o.parent&&del.has(o.parent))del.add(o.id)});
+ if(!del.size)return;
+ s.objects.filter(o=>del.has(o.id)&&o.parent).forEach(o=>removeMesh(o.id));
+ s.objects.filter(o=>del.has(o.id)&&!o.parent).forEach(o=>removeMesh(o.id));
+ s.objects=s.objects.filter(o=>!del.has(o.id));
+ W.sels=W.sels.filter(id=>!del.has(id));if(del.has(W.sel))W.sel=W.sels[W.sels.length-1]||null;
+ hilite();renderHier();renderInsp();updateEditUI();touch();commit();
+}
+function deleteSelected(){const l=selList();if(!l.length){notice('Select an object first.','err');return}deleteIds(l)}
+function deleteObj(id){deleteIds([id])}
+function renameObj(id,name){
+ const s=wsc(),o=s&&s.objects.find(x=>x.id===id);name=(name||'').trim().slice(0,60);
+ if(!o||!name)return;o.name=name;touch();commit();renderHier();
+ if(id===W.sel&&$('oName')&&document.activeElement!==$('oName'))renderInsp();
+}
+function nudge(dir){
+ const l=selList().map(objById).filter(Boolean),set=new Set(l.map(o=>o.id));
+ if(!l.length){notice('Select an object first.','err');return}
+ const prop={move:'position',rotate:'rotation',scale:'scale'}[W.mode];
+ const base=SNAP.on?{move:SNAP.pos,rotate:SNAP.rot,scale:SNAP.scl}[W.mode]:{move:0.5,rotate:15,scale:0.1}[W.mode];
+ let n=0;
+ l.forEach(o=>{
+  if((o.parent&&set.has(o.parent))||(W.mode==='scale'&&!SCALABLE(o))||(W.mode==='rotate'&&o.type==='pointlight'))return;
+  let v=rnd(o[prop][W.axis]+dir*base);if(prop==='scale')v=Math.max(0.01,v);
+  o[prop][W.axis]=v;applyObj(o,true);n++;
+ });
+ if(!n){notice('That transform does not apply to this object type.','err');return}
+ refreshBoxes();const p=wob();if(p)syncInsp(p);touch();commit();
+}
+function setMode(m){W.mode=m;updateGizmo();draw();document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===m))}
+function setAxis(a){W.axis=a;document.querySelectorAll('[data-axis]').forEach(b=>b.classList.toggle('active',+b.dataset.axis===a))}
+
+/* ---- duplicate / copy / paste / group ---- */
+function closureOf(ids){
+ const s=wsc(),set=new Set(ids);
+ s.objects.forEach(o=>{if(o.parent&&set.has(o.parent))set.add(o.id)});
+ return s.objects.filter(o=>set.has(o.id)).map(o=>{
+  const c=JSON.parse(JSON.stringify(o));
+  if(o.parent&&!set.has(o.parent)){const w=bakeWorld(o);c.position=w.p;c.rotation=w.r;c.scale=w.s;c.parent=null}
+  return c;
+ });
+}
+function importClones(objs,off,suffix){
+ const s=wsc(),used=allIds(),map=new Map(objs.map(o=>[o.id,freshId(used)]));
+ const out=objs.map(o=>{
+  const c=cleanObj({...o,id:map.get(o.id),parent:o.parent&&map.has(o.parent)?map.get(o.parent):null});
+  c.name=o.parent?o.name:(o.name+suffix).slice(0,60);
+  if(!c.parent)c.position=c.position.map((v,i)=>rnd(v+off[i]));
+  return c;
+ }).sort((a,b)=>(b.type==='group')-(a.type==='group'));
+ s.objects.push(...out);out.forEach(addMesh);
+ return out.filter(c=>!c.parent).map(c=>c.id);
+}
+function finishEdit(ids){W.sels=ids;W.sel=ids[ids.length-1]||null;touch();commit();rebuildGizmoKey();afterSel(false);renderScenes()}
+const rebuildGizmoKey=()=>{if(Ed.ok)Ed.gizKey=null};
+function duplicateSel(){
+ const l=selList();if(!l.length){notice('Select an object first.','err');return}
+ finishEdit(importClones(closureOf(l),[1,0,1],' copy'));
+}
+function copySel(){
+ const l=selList();if(!l.length){notice('Select an object first.','err');return}
+ CLIP=closureOf(l);CLIP_N=0;updateEditUI();notice('Copied '+l.length+' object'+(l.length===1?'':'s')+'.');
+}
+function pasteClip(){
+ if(!CLIP.length){notice('Nothing copied yet.','err');return}
+ CLIP_N++;finishEdit(importClones(JSON.parse(JSON.stringify(CLIP)),[CLIP_N,0,CLIP_N],''));
+}
+function groupSel(){
+ const s=wsc(),l=selList().map(objById).filter(Boolean);
+ if(l.length<2){notice('Select at least two objects to group.','err');return}
+ if(l.some(o=>o.type==='group'||o.parent)){notice('Groups cannot be nested. Ungroup first.','err');return}
+ const c=[0,1,2].map(k=>rnd(l.reduce((a,o)=>a+o.position[k],0)/l.length));
+ const g=cleanObj({id:freshId(allIds()),name:'Group '+(s.objects.filter(o=>o.type==='group').length+1),type:'group',position:c});
+ s.objects.push(g);addMesh(g);
+ l.forEach(o=>{o.position=o.position.map((v,i)=>rnd(v-c[i]));o.parent=g.id;reparentMesh(o)});
+ finishEdit([g.id]);
+}
+function ungroupSel(){
+ const s=wsc(),gs=new Set();
+ selList().map(objById).forEach(o=>{if(o.type==='group')gs.add(o.id);else if(o.parent)gs.add(o.parent)});
+ if(!gs.size){notice('Select a group or a grouped object first.','err');return}
+ const freed=[];
+ gs.forEach(gid=>s.objects.filter(o=>o.parent===gid).forEach(o=>{
+  const w=bakeWorld(o);o.position=w.p;o.rotation=w.r;o.scale=w.s;o.parent=null;reparentMesh(o);freed.push(o.id);
+ }));
+ gs.forEach(removeMesh);s.objects=s.objects.filter(o=>!gs.has(o.id));
+ finishEdit(freed);
+}
+
+/* ---- snapping prefs and edit-bar state ---- */
+const PREFS_KEY='se7enverse_editor_prefs';
+function loadPrefs(){
+ const p=readJSON(PREFS_KEY,{});
+ if(typeof p.on==='boolean')SNAP.on=p.on;
+ ['pos','rot','scl'].forEach(k=>{if(SNAP_OPTS[k].includes(p[k]))SNAP[k]=p[k]});
+}
+const savePrefs=()=>safeSet(PREFS_KEY,JSON.stringify(SNAP));
+function updateSnapUI(){
+ $('btnSnap').classList.toggle('active',SNAP.on);
+ $('snapPos').value=SNAP.pos;$('snapRot').value=SNAP.rot;$('snapScl').value=SNAP.scl;
+ const b=$('vpBadge');b.hidden=!SNAP.on;b.textContent='SNAP '+SNAP.pos+' · '+SNAP.rot+'° · '+SNAP.scl;
+}
+function updateEditUI(){
+ const l=selList().map(objById).filter(Boolean),n=l.length;
+ $('btnDup').disabled=$('btnCopy').disabled=!n;
+ $('btnGroup').disabled=n<2;
+ $('btnUngroup').disabled=!l.some(o=>o.type==='group'||o.parent);
+ $('btnPaste').disabled=!CLIP.length;
+ $('btnMulti').classList.toggle('active',W.multiOn);
+ $('btnMulti').textContent='Multi'+(n>1?' ('+n+')':'');
+ updateSnapUI();
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target;let el;
+ if((el=t.closest('[data-add]')))addObject(el.dataset.add);
+ else if((el=t.closest('[data-mode]')))setMode(el.dataset.mode);
+ else if((el=t.closest('[data-axis]')))setAxis(+el.dataset.axis);
+ else if((el=t.closest('[data-nudge]')))nudge(+el.dataset.nudge);
+ else if((el=t.closest('[data-hsel]')))select(el.dataset.hsel,false,W.multiOn||e.ctrlKey||e.shiftKey||e.metaKey);
+ else if((el=t.closest('[data-hdel]')))deleteIds([el.dataset.hdel]);
+ else if((el=t.closest('[data-hvis]'))){
+  const o=wsc().objects.find(x=>x.id===el.dataset.hvis);
+  if(o){o.visible=!o.visible;applyObj(o);touch();commit();renderHier();if(o.id===W.sel)renderInsp()}
+ }
+ else if((el=t.closest('[data-view]')))viewAction(el.dataset.view);
+ else if((el=t.closest('[data-hren]'))){
+  const o=wsc().objects.find(x=>x.id===el.dataset.hren);
+  const n=prompt('Rename object',o?o.name:'');if(n!==null)renameObj(el.dataset.hren,n);
+ }
+ else if((el=t.closest('[data-ptab]')))setTab(el.dataset.ptab);
+ else if((el=t.closest('[data-act]'))){
+  const a=el.dataset.act,p=wp();
+  if(a==='ws-back'){flush();navigate('projects')}
+  else if(a==='ws-details'){flush();currentId=W.pid;navigate('projects')}
+  else if(a==='ws-save'){W.dirty=true;if(flush())notice('Project saved.')}
+  else if(a==='undo')undo();
+  else if(a==='redo')redo();
+  else if(a==='obj-del')deleteSelected();
+  else if(a==='dup')duplicateSel();else if(a==='copy')copySel();else if(a==='paste')pasteClip();
+  else if(a==='group')groupSel();else if(a==='ungroup')ungroupSel();
+  else if(a==='snap'){SNAP.on=!SNAP.on;savePrefs();updateSnapUI()}
+  else if(a==='multi'){W.multiOn=!W.multiOn;updateEditUI()}
+  else if(a==='selall'){const ids=wsc().objects.filter(o=>!o.parent).map(o=>o.id);W.sels=ids;W.sel=ids[ids.length-1]||null;afterSel(false)}
+  else if(a==='space'){W.space=W.space==='world'?'local':'world';$('btnSpace').textContent=W.space==='world'?'World':'Local';updateGizmo();draw()}
+  else if(a==='scene-new'&&p){
+   const n=(prompt('New scene name','Scene '+(p.scenes.length+1))||'').trim().slice(0,60);if(!n)return;
+   const s={id:uid(),name:n,objects:[]};p.scenes.push(s);touch();commit();switchScene(s.id);
+  }
+  else if(a==='scene-rename'&&p){
+   const s=wsc(),n=(prompt('Rename scene',s.name)||'').trim().slice(0,60);if(!n)return;
+   s.name=n;touch();commit();renderScenes();renderHier();
+  }
+  else if(a==='scene-del'&&p){
+   if(p.scenes.length<=1){notice('A project needs at least one scene.','err');return}
+   const s=wsc();if(!confirm('Delete scene "'+s.name+'" and its '+s.objects.length+' object(s)?'))return;
+   if(!ensureBackup('Before deleting scene: '+s.name))return;
+   p.scenes=p.scenes.filter(x=>x.id!==s.id);touch();commit();switchScene(p.scenes[0].id);
+  }
+ }
+});
+$('sceneSel').addEventListener('change',e=>switchScene(e.target.value));
+$('insp').addEventListener('input',e=>{
+ const o=wob(),t=e.target;if(!o)return;
+ if(t.id==='oName'){const n=t.value.trim();if(n){o.name=n.slice(0,60);touch();renderHier()}}
+ else if(t.id==='oCol'){o.color=t.value;applyObj(o);touch()}
+ else if(t.dataset.field){
+  const v=parseFloat(t.value);if(!Number.isFinite(v))return;
+  o[t.dataset.field]=v;const lab=$('v_'+t.dataset.field);if(lab)lab.textContent=rnd(v);applyObj(o);touch();
+ }
+ else if(t.dataset.prop){
+  const v=parseFloat(t.value);if(!Number.isFinite(v))return;
+  if(t.dataset.prop==='scale'&&v<=0)return;
+  o[t.dataset.prop][+t.dataset.i]=v;applyObj(o);touch();
+ }
+});
+$('insp').addEventListener('change',e=>{
+ const o=wob();if(!o)return;
+ if(e.target.id==='oVis'){o.visible=e.target.checked;applyObj(o);touch();renderHier()}
+ else if(e.target.id==='oWire'){o.wireframe=e.target.checked;applyObj(o);touch()}
+});
+document.addEventListener('keydown',e=>{
+ if($('workspace').hidden||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName))return;
+ if((e.ctrlKey||e.metaKey)&&!e.altKey){
+  const k=e.key.toLowerCase();
+  if(k==='z'){e.preventDefault();e.shiftKey?redo():undo()}else if(k==='y'){e.preventDefault();redo()}
+  else if(k==='c'){e.preventDefault();copySel()}else if(k==='v'){e.preventDefault();pasteClip()}else if(k==='d'){e.preventDefault();duplicateSel()}
+  else if(k==='g'){e.preventDefault();e.shiftKey?ungroupSel():groupSel()}else if(k==='a'){e.preventDefault();$('btnAll').click()}
+  return;
+ }
+ if(e.altKey)return;
+ if(e.key==='Delete'||e.key==='Backspace'){if(W.sel){e.preventDefault();deleteSelected()}}
+ else if(e.key==='w')setMode('move');else if(e.key==='e')setMode('rotate');else if(e.key==='r')setMode('scale');else if(e.key==='Escape')select(null);else if(e.key==='f')viewAction('focus');
+});
+
+$('insp').addEventListener('input',e=>{
+ if(e.target.id==='mCol'){selList().map(objById).forEach(o=>{if(o&&o.type!=='group'){o.color=e.target.value;applyObj(o,true)}});refreshBoxes();touch()}
+});
+$('insp').addEventListener('change',e=>{
+ if(e.target.id==='mVis'){selList().map(objById).forEach(o=>{if(o){o.visible=e.target.checked;applyObj(o,true)}});refreshBoxes();renderHier();touch()}
+ commit();
+});
+[['snapPos','pos'],['snapRot','rot'],['snapScl','scl']].forEach(([id,k])=>{
+ $(id).innerHTML=SNAP_OPTS[k].map(v=>`<option value="${v}">${v}${k==='rot'?'°':''}</option>`).join('');
+ $(id).addEventListener('change',e=>{SNAP[k]=parseFloat(e.target.value);savePrefs();updateSnapUI()});
+});
+loadPrefs();updateSnapUI();
+migrate();
+versionCheck();
+render();
+</script>
+
+</body>
+</html>
+
